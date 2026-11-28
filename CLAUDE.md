@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and clicks on a world map. The score depends on the distance between the click and the nearest country where the product is sold (0 km if the click is inside one of those countries).
+
+- Planned data: Open Food Facts (chips category) for products and countries of sale, Natural Earth for country borders.
+- Spatial queries will use PostGIS (Postgres 18). It is not installed in the project yet: don't assume spatial types or functions exist.
+- V1 scope: an anonymous 5-round game. No accounts, no leaderboard.
+
+## Working rules
+
+- Reply in the user's language. Code, identifiers, comments, commit messages and files stay in English.
+- TDD: when tests exist for a task, never modify them to make them pass. If a test looks wrong, stop and explain why.
+- A task is done only when `bin/ci` is green.
+- Work in small steps and briefly explain your choices: this is a learning project.
+- Never commit or push without the user's explicit approval.
+- Ask before adding a gem, an importmap pin or a migration.
+- Never connect to the production server or run `kamal` commands. Prepare the config and commands; the user runs them.
+
+## Conventions
+
+- Business logic lives in namespaced service objects under `app/services` (e.g. `Rounds::Scorer`) with a `.call` interface. Keep models and controllers thin.
+- Tests: Minitest only. System tests are out of scope for V1.
+
+## Commands
+
+- `bin/setup`: install gems, prepare the DB, then start the server (`--skip-server` to not start it, `--reset` to reset the DB)
+- `bin/dev`: start the dev server (plain `rails server`; no Procfile, no JS/CSS build step)
+- `bin/ci`: run the full local CI pipeline defined in `config/ci.rb` (setup, rubocop, bundler-audit, importmap audit, brakeman, tests, seed replant)
+- `bin/rails test`: unit/integration tests
+- `bin/rails test test/models/foo_test.rb:42`: a single file or a single test by line
+- `bin/rubocop`: lint (rubocop-rails-omakase style; `-a` to autocorrect)
+- `bin/brakeman`, `bin/bundler-audit`, `bin/importmap audit`: security scans
+
+Tests need a local PostgreSQL (`chipsguessr_development` / `chipsguessr_test`). In GitHub Actions they connect through `DATABASE_URL`. The GitHub Actions workflow still has a system test job (`bin/rails test:system`) even though V1 has no system tests.
+
+## Architecture
+
+Uses the Rails 8 "no build" defaults:
+
+- **Frontend**: Hotwire (Turbo + Stimulus) served through importmap-rails and Propshaft. There is no Node/npm. Pin JS dependencies with `bin/importmap pin <pkg>` (written to `config/importmap.rb`). Stimulus controllers in `app/javascript/controllers/` are auto-registered.
+- **Background/infra**: Solid Queue (jobs), Solid Cache, Solid Cable, all database-backed. In production each one has its own Postgres database with its own schema file (`db/queue_schema.rb`, `db/cache_schema.rb`, `db/cable_schema.rb`) and migrations path (see `config/database.yml`). Solid Queue runs inside Puma (`SOLID_QUEUE_IN_PUMA`). Recurring jobs go in `config/recurring.yml`.
+- **Deploy**: Kamal (`config/deploy.yml`, `.kamal/`) builds the `Dockerfile` and runs it behind Thruster on a personal Debian server, exposed through a Cloudflare Tunnel at `chipsguessr.alobase.dev`. Postgres runs as a Kamal accessory. `config/deploy.yml` still holds the generated placeholder values.
