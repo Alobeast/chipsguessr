@@ -90,6 +90,7 @@ production:
     database: chipsguessr_production
     username: chipsguessr
     password: <%= ENV["CHIPSGUESSR_DATABASE_PASSWORD"] %>
+    host: <%= ENV["DB_HOST"] %>
   cache:
     <<: *primary_production
     database: chipsguessr_production_cache
