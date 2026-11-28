@@ -19,6 +19,11 @@ servers:
 proxy:
   ssl: false
   host: chipsguessr.alobase.dev
+  # Publish the proxy ports on the loopback interface only: the Cloudflare
+  # Tunnel reaches kamal-proxy through localhost.
+  run:
+    bind_ips:
+      - 127.0.0.1
 
 # Where you keep your container images.
 registry:
