@@ -35,7 +35,7 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
 - `bin/rubocop`: lint (rubocop-rails-omakase style; `-a` to autocorrect)
 - `bin/brakeman`, `bin/bundler-audit`, `bin/importmap audit`: security scans
 
-Tests need a local PostgreSQL (`chipsguessr_development` / `chipsguessr_test`). In GitHub Actions they connect through `DATABASE_URL`. The GitHub Actions workflow still has a system test job (`bin/rails test:system`) even though V1 has no system tests.
+Tests need a local PostgreSQL (`chipsguessr_development` / `chipsguessr_test`). In GitHub Actions they connect through `DATABASE_URL`.
 
 ## Architecture
 
