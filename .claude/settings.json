@@ -8,7 +8,10 @@
       "Bash(git add *)"
     ],
     "ask": [
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr create *)",
+      "Bash(gh api *)"
     ],
     "deny": [
       "Bash(git push *)",
