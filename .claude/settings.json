@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)"
+    ],
+    "ask": [
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(kamal *)",
+      "Bash(bin/kamal *)",
+      "Bash(./bin/kamal *)",
+      "Bash(bundle exec kamal *)",
+      "Bash(ssh *)",
+      "Bash(scp *)"
+    ]
+  }
+}
