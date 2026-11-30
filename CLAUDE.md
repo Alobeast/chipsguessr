@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and clicks on a world map. The score depends on the distance between the click and the nearest country where the product is sold (0 km if the click is inside one of those countries).
 
 - Planned data: Open Food Facts (chips category) for products and countries of sale, Natural Earth for country borders.
-- Spatial queries will use PostGIS (Postgres 18). PostGIS is enabled (migration `EnablePostgis`). No spatial columns or adapter yet: use raw SQL.
+- Spatial queries will use PostGIS (Postgres 18). PostGIS is enabled (migration `EnablePostgis`) and Active Record uses the `postgis` adapter (cache, queue and cable stay on `postgresql`). No spatial columns yet.
 - V1 scope: an anonymous 5-round game. No accounts, no leaderboard.
 
 ## Working rules
