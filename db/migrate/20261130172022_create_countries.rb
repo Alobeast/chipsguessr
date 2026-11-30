@@ -1,0 +1,14 @@
+class CreateCountries < ActiveRecord::Migration[8.1]
+  def change
+    create_table :countries do |t|
+      t.string :name, null: false
+      t.string :iso_code, null: false
+      t.multi_polygon :boundaries, geographic: true, srid: 4326, null: false
+
+      t.timestamps
+    end
+
+    add_index :countries, :iso_code, unique: true
+    add_index :countries, :boundaries, using: :gist
+  end
+end
