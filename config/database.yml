@@ -13,7 +13,8 @@
 # gem "pg"
 #
 default: &default
-  adapter: postgresql
+  # postgis is the PostgreSQL adapter plus spatial column types (activerecord-postgis-adapter).
+  adapter: postgis
   encoding: unicode
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
@@ -95,11 +96,17 @@ production:
     <<: *primary_production
     database: chipsguessr_production_cache
     migrations_paths: db/cache_migrate
+    # No PostGIS extension and no spatial columns in this database.
+    adapter: postgresql
   queue:
     <<: *primary_production
     database: chipsguessr_production_queue
     migrations_paths: db/queue_migrate
+    # No PostGIS extension and no spatial columns in this database.
+    adapter: postgresql
   cable:
     <<: *primary_production
     database: chipsguessr_production_cable
     migrations_paths: db/cable_migrate
+    # No PostGIS extension and no spatial columns in this database.
+    adapter: postgresql
