@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and clicks on a world map. The score depends on the distance between the click and the nearest country where the product is sold (0 km if the click is inside one of those countries).
 
-- Planned data: Open Food Facts (chips category) for products and countries of sale, Natural Earth for country borders.
+- Data:
+  - Country borders: Natural Earth "Admin 0 – Countries" 1:50m (v5.1.2), committed in `db/data/natural_earth/` and imported into `countries` by `Countries::Importer`. Overseas territories stay in their country (see `docs/backlog.md`).
+  - Planned: Open Food Facts (chips category) for products and countries of sale.
 - Spatial queries will use PostGIS (Postgres 18). PostGIS is enabled (migration `EnablePostgis`) and Active Record uses the `postgis` adapter (cache, queue and cable stay on `postgresql`). Spatial conventions:
   - Spatial columns are `geography` (distances in meters), SRID 4326.
   - Borders are always `MultiPolygon`.
@@ -52,6 +54,7 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
 - `bin/setup`: install gems, prepare the DB, then start the server (`--skip-server` to not start it, `--reset` to reset the DB)
 - `bin/dev`: start the dev server (plain `rails server`; no Procfile, no JS/CSS build step)
 - `bin/ci`: run the full local CI pipeline defined in `config/ci.rb` (setup, rubocop, bundler-audit, importmap audit, brakeman, tests, seed replant)
+- `bin/rails countries:import`: import country borders from `db/data/natural_earth/` (idempotent, upsert by ISO code). In production the user runs `bin/kamal app exec 'bin/rails countries:import'`.
 - `bin/rails test`: unit/integration tests
 - `bin/rails test test/models/foo_test.rb:42`: a single file or a single test by line
 - `bin/rubocop`: lint (rubocop-rails-omakase style; `-a` to autocorrect)
