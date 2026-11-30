@@ -10,9 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_160250) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_172022) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
 
+  create_table "countries", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "iso_code", null: false
+    t.geography "boundaries", limit: {srid: 4326, type: "multi_polygon", geographic: true}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["boundaries"], name: "index_countries_on_boundaries", using: :gist
+    t.index ["iso_code"], name: "index_countries_on_iso_code", unique: true
+  end
 end
