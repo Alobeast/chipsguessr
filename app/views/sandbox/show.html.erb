@@ -1,16 +1,26 @@
 <% content_for :head, stylesheet_link_tag("leaflet") %>
+<%# A new country each visit: never show the cached page as a preview. %>
+<% turbo_exempts_page_from_preview %>
 
-<% if @target %>
-  <h1>Find: <%= @target.name %></h1>
+<main class="sandbox">
+  <header class="sandbox-header">
+    <p class="sandbox-brand">ChipsGuessr · sandbox</p>
+    <% if @target %>
+      <h1 class="sandbox-prompt">Find: <%= @target.name %></h1>
+      <%= link_to "New country", root_path, class: "sandbox-button" %>
+    <% end %>
+  </header>
 
-  <%= tag.div id: "map", data: { controller: "map", map_url_value: countries_path(format: :geojson) } %>
+  <% if @target %>
+    <%= tag.div id: "map", class: "sandbox-map", data: { controller: "map", map_url_value: countries_path(format: :geojson) } %>
 
-  <%= form_with url: sandbox_guess_path, id: "guess-form" do |form| %>
-    <%= form.hidden_field :answer, value: @target.iso_code %>
-    <%= form.hidden_field :guess %>
+    <%= form_with url: sandbox_guess_path, id: "guess-form" do |form| %>
+      <%= form.hidden_field :answer, value: @target.iso_code %>
+      <%= form.hidden_field :guess %>
+    <% end %>
+
+    <div id="result" class="sandbox-result"></div>
+  <% else %>
+    <p class="sandbox-empty">No countries yet</p>
   <% end %>
-
-  <div id="result"></div>
-<% else %>
-  <p>No countries yet</p>
-<% end %>
+</main>

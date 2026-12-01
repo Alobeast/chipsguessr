@@ -9,8 +9,129 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-/* Sandbox map: countries on a plain sea, no tiles. */
-#map {
-  height: 70vh;
-  background: #a9cbe0;
+:root {
+  --ink: #1f2a33;
+  --muted: #6b7680;
+  --sea: #a9cbe0;
+  --correct: #1e7a3c;
+  --correct-bg: #e3f4e8;
+  --wrong: #b3261e;
+  --wrong-bg: #fbe6e4;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f6f4ee;
+}
+
+.sandbox {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.sandbox-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.sandbox-brand {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sandbox-prompt {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.sandbox-button {
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.sandbox-button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Countries on a plain sea, no tiles. The map controller sets the aspect ratio
+   of the world, so that the world fills the frame on any screen. */
+.sandbox-map {
+  --map-aspect-ratio: 1.6;
+  aspect-ratio: var(--map-aspect-ratio);
+  /* The screen height minus room for the header and the result panel. */
+  width: min(100%, calc((100dvh - 14rem) * var(--map-aspect-ratio)));
+  margin: 0 auto;
+  border-radius: 8px;
+  background: var(--sea);
+}
+
+.sandbox-result:empty {
+  display: none;
+}
+
+.sandbox-result {
+  max-width: 28rem;
+  margin: 1rem auto 0;
+}
+
+.sandbox-empty {
+  color: var(--muted);
+}
+
+.result {
+  padding: 0.75rem 1.25rem;
+  border-left: 6px solid;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.result p {
+  margin: 0.2rem 0;
+}
+
+.result-correct {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+}
+
+.result-wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-bg);
+}
+
+.result-verdict {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.result-correct .result-verdict {
+  color: var(--correct);
+}
+
+.result-wrong .result-verdict {
+  color: var(--wrong);
+}
+
+.result-details {
+  color: var(--muted);
+}
+
+.result-score strong {
+  font-size: 2rem;
 }
