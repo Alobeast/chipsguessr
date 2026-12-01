@@ -82,31 +82,6 @@ module Countries
         }
       end
 
-      # A closed square ring of named points, from (lon, lat) to (lon + size, lat + size).
-      def square(lon:, lat:, size: 1)
-        [
-          { lon: lon, lat: lat },
-          { lon: lon + size, lat: lat },
-          { lon: lon + size, lat: lat + size },
-          { lon: lon, lat: lat + size },
-          { lon: lon, lat: lat }
-        ]
-      end
-
-      def polygon(ring)
-        { type: "Polygon", coordinates: [ positions(ring) ] }
-      end
-
-      def multi_polygon(*rings)
-        { type: "MultiPolygon", coordinates: rings.map { |ring| [ positions(ring) ] } }
-      end
-
-      # GeoJSON positions are [longitude, latitude]: this is the only place where
-      # the named lon/lat are turned into GeoJSON order.
-      def positions(ring)
-        ring.map { |point| [ point[:lon], point[:lat] ] }
-      end
-
       # The exterior ring of each polygon of a country's boundaries, as named points.
       def rings_of(country)
         boundaries = Country.find(country.id).boundaries

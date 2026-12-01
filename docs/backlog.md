@@ -15,11 +15,3 @@ production, while it has GEOS locally (`RGeo::Geos.supported?` is true).
 
 Lead: install libgeos (build and runtime) if we do geometric operations in Ruby
 (Countries brick / import).
-
-## Shared geometry test helpers
-
-`square`, `multi_polygon_wkt`, `polygon`, `positions`… are copied in several test
-files (`country_test.rb`, `countries/importer_test.rb`, `countries/distance_test.rb`).
-
-Lead: extract them into a shared module under `test/support`, as a refactor with
-no behaviour change.

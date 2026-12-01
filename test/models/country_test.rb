@@ -54,10 +54,4 @@ class CountryTest < ActiveSupport::TestCase
     def valid_attributes
       { name: "France", iso_code: "FR", boundaries: multi_polygon_wkt(RING) }
     end
-
-    # WKT points are (x y) = (longitude latitude): this is the only place where
-    # the named lon/lat are turned into WKT order.
-    def multi_polygon_wkt(ring)
-      "MULTIPOLYGON(((#{ring.map { |point| "#{point[:lon]} #{point[:lat]}" }.join(", ")})))"
-    end
 end

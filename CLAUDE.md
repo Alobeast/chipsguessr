@@ -40,7 +40,10 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
    Name the constants of the rules. Flag uncovered edge cases instead of handling them.
    Run the test file, then `bin/ci`.
 5. **Refactor.** Only while green, without changing behaviour. "Nothing to refactor" is a valid outcome.
-6. **Ship.** Commit the implementation separately. Open a PR with `gh`
+6. **Try it locally.** For any change visible in the browser, check it on localhost with
+   `bin/dev` before pushing. Claude verifies with a browser tool when one is available;
+   the user does the final visual check.
+7. **Ship.** Commit the implementation separately. Open a PR with `gh`
    (rules + tests-first in the description). The user merges with a merge commit, never squash,
    to keep the red → green history.
 
