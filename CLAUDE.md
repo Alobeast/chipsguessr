@@ -50,15 +50,16 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
 ## Conventions
 
 - Business logic lives in namespaced service objects under `app/services` (e.g. `Rounds::Scorer`) with a `.call` interface. Keep models and controllers thin.
-- Tests: Minitest only. System tests are out of scope for V1.
+- Tests: Minitest only. System tests (`test/system`, headless Chrome) cover the browser interactions; keep them few.
 
 ## Commands
 
 - `bin/setup`: install gems, prepare the DB, then start the server (`--skip-server` to not start it, `--reset` to reset the DB)
 - `bin/dev`: start the dev server (plain `rails server`; no Procfile, no JS/CSS build step)
-- `bin/ci`: run the full local CI pipeline defined in `config/ci.rb` (setup, rubocop, bundler-audit, importmap audit, brakeman, tests, seed replant)
+- `bin/ci`: run the full local CI pipeline defined in `config/ci.rb` (setup, rubocop, bundler-audit, importmap audit, brakeman, tests, seed replant, system tests)
 - `bin/rails countries:import`: import country borders from `db/data/natural_earth/` (idempotent, upsert by ISO code). In production the user runs `bin/kamal app exec 'bin/rails countries:import'`.
 - `bin/rails test`: unit/integration tests
+- `bin/rails test:system`: system tests (headless Chrome)
 - `bin/rails test test/models/foo_test.rb:42`: a single file or a single test by line
 - `bin/rubocop`: lint (rubocop-rails-omakase style; `-a` to autocorrect)
 - `bin/brakeman`, `bin/bundler-audit`, `bin/importmap audit`: security scans
