@@ -8,3 +8,9 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Sandbox map: countries on a plain sea, no tiles. */
+#map {
+  height: 70vh;
+  background: #a9cbe0;
+}
