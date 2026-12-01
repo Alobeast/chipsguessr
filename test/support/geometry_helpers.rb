@@ -40,8 +40,8 @@ module GeometryHelpers
     end
 
     # A Country whose boundaries are a 1° square centered on the equator,
-    # from longitude lon to lon + 1.
-    def create_equator_country(iso_code, lon:)
-      Country.create!(name: iso_code, iso_code:, boundaries: multi_polygon_wkt(square(lon:, lat: -0.5)))
+    # from longitude lon to lon + 1. The name defaults to the code.
+    def create_equator_country(iso_code, lon:, name: iso_code)
+      Country.create!(name:, iso_code:, boundaries: multi_polygon_wkt(square(lon:, lat: -0.5)))
     end
 end
