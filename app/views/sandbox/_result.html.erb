@@ -1,0 +1,5 @@
+<%= tag.div class: [ "result", result.correct ? "result-correct" : "result-wrong" ] do %>
+  <p class="result-verdict"><%= result.correct ? "Correct!" : "Wrong" %></p>
+  <p class="result-details"><%= guess.name %> · <%= distance_in_km(result.distance_meters) %></p>
+  <p class="result-score">Score: <strong><%= result.score %></strong></p>
+<% end %>
