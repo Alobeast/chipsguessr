@@ -1,0 +1,14 @@
+<% if @target %>
+  <h1>Find: <%= @target.name %></h1>
+
+  <%= tag.div id: "map", data: { controller: "map", map_url_value: countries_path(format: :geojson) } %>
+
+  <%= form_with url: sandbox_guess_path, id: "guess-form" do |form| %>
+    <%= form.hidden_field :answer, value: @target.iso_code %>
+    <%= form.hidden_field :guess %>
+  <% end %>
+
+  <div id="result"></div>
+<% else %>
+  <p>No countries yet</p>
+<% end %>
