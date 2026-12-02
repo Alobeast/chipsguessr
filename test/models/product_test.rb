@@ -40,6 +40,17 @@ class ProductTest < ActiveSupport::TestCase
     assert_equal [ one, three ], Product.sold_in_few_countries.order(:code).to_a
   end
 
+  test "playable keeps the products sold in few countries whose GS1 country is unknown or one of their countries" do
+    france, canada, *others = %w[FR CA DE ES].each_with_index.map { |iso_code, index| create_equator_country(iso_code, lon: index * 2) }
+    french = create_product(code: "1", gs1_iso_codes: %w[FR MC], countries: [ france ])
+    unknown = create_product(code: "2", gs1_iso_codes: [], countries: [ france ])
+    shared = create_product(code: "3", gs1_iso_codes: %w[US CA], countries: [ canada ])
+    create_product(code: "4", gs1_iso_codes: %w[JP], countries: [ france ])
+    create_product(code: "5", gs1_iso_codes: %w[FR MC], countries: [ france, canada, *others ])
+
+    assert_equal [ french, unknown, shared ], Product.playable.order(:code).to_a
+  end
+
   private
     def valid_attributes
       {

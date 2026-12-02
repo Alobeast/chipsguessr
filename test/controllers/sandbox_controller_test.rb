@@ -48,6 +48,15 @@ class SandboxControllerTest < ActionDispatch::IntegrationTest
       text: "Contains data from Open Food Facts, available under the Open Database License"
   end
 
+  test "GET / never draws a product whose barcode country is not one of its countries" do
+    create_product(code: "4903015560230", gs1_iso_codes: %w[JP],
+      countries: [ create_equator_country("FR", lon: 0, name: "France") ])
+
+    get "/"
+
+    assert_includes response.body, "No chips yet"
+  end
+
   test "a wrong guess shows the guessed country, Wrong, the distance, the score and the product" do
     create_equator_country("AA", lon: 0, name: "Alpha")
     charlie = create_equator_country("CC", lon: 2, name: "Charlie")

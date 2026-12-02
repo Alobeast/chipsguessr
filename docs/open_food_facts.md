@@ -57,6 +57,13 @@ Category ids use British English: `crisps` are chips, `chips` are fries.
 - In Natural Earth, `ISO_A2_EH` is not unique:
   - `AU` is used by Australia, Indian Ocean Ter. and Ashmore and Cartier Is.;
   - `-99` is used by Somaliland, N. Cyprus and Siachen Glacier.
+- Countries of sale are really the countries where someone scanned the product. For example,
+  `4903015560230`, Aerial by YBC (a Japanese snack), is "sold" in France only.
+  - `Barcodes::Gs1Country` reads the country of the barcode's GS1 prefix from the official list,
+    https://www.gs1.org/standards/id-keys/company-prefix.
+  - The importer stores it in `products.gs1_iso_codes`.
+  - Rule B (`Product.playable`): a product is playable only if that country is unknown, or is one
+    of its countries of sale.
 
 ### Countries per product
 
