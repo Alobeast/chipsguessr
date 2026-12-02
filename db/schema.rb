@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_172022) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_132118) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -24,4 +24,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_172022) do
     t.index ["boundaries"], name: "index_countries_on_boundaries", using: :gist
     t.index ["iso_code"], name: "index_countries_on_iso_code", unique: true
   end
+
+  create_table "countries_products", id: false, force: :cascade do |t|
+    t.bigint "country_id", null: false
+    t.bigint "product_id", null: false
+    t.index ["country_id", "product_id"], name: "index_countries_products_on_country_id_and_product_id", unique: true
+    t.index ["product_id"], name: "index_countries_products_on_product_id"
+  end
+
+  create_table "products", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.string "lang"
+    t.string "brand", null: false
+    t.string "image_url", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_products_on_code", unique: true
+  end
+
+  add_foreign_key "countries_products", "countries"
+  add_foreign_key "countries_products", "products"
 end

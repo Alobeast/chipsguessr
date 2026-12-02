@@ -1,0 +1,43 @@
+require "test_helper"
+
+class ProductTest < ActiveSupport::TestCase
+  test "a product needs a code, a name, a brand and an image_url, but not a lang" do
+    assert_predicate Product.new(**valid_attributes), :valid?
+    assert_predicate Product.new(**valid_attributes.except(:lang)), :valid?
+
+    %i[code name brand image_url].each do |attribute|
+      product = Product.new(**valid_attributes.except(attribute))
+
+      assert_predicate product, :invalid?, "without #{attribute}"
+      assert_includes product.errors.attribute_names, attribute
+    end
+  end
+
+  test "two products cannot share a code" do
+    Product.create!(**valid_attributes)
+    duplicate = Product.new(**valid_attributes, name: "Another name")
+
+    assert_predicate duplicate, :invalid?
+    assert_includes duplicate.errors.attribute_names, :code
+  end
+
+  test "a product has countries, and a country has products" do
+    france = create_equator_country("FR", lon: 0)
+    belgium = create_equator_country("BE", lon: 2)
+    product = Product.create!(**valid_attributes, countries: [ france, belgium ])
+
+    assert_equal %w[BE FR], Product.find(product.id).countries.pluck(:iso_code).sort
+    assert_equal [ product ], france.reload.products.to_a
+  end
+
+  private
+    def valid_attributes
+      {
+        code: "3017620422003",
+        name: "Chips nature",
+        lang: "fr",
+        brand: "Lay's",
+        image_url: "https://images.openfoodfacts.org/images/products/301/762/042/2003/front_fr.3.400.jpg"
+      }
+    end
+end

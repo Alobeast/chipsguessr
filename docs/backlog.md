@@ -31,3 +31,12 @@ Some Open Food Facts products in `en:crisps` are not chips, e.g. `00001422`,
 
 Lead: exclude them later (a list of codes, or a check on other categories)
 when building the Chips import.
+
+## Stale products
+
+`Products::Importer` only upserts the products of the snapshot. A product that
+leaves the snapshot, or loses all its known countries, keeps its old data and
+links.
+
+Lead: delete (or flag) the products missing from the import, in the same
+transaction, once rounds reference products.
