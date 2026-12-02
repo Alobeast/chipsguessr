@@ -40,3 +40,11 @@ links.
 
 Lead: delete (or flag) the products missing from the import, in the same
 transaction, once rounds reference products.
+
+## Barcode in the image URL
+
+The photo URL (`images.openfoodfacts.org/images/products/<barcode>/...`) shows
+the barcode before the guess. Its GS1 prefix hints at a country (e.g. 300-379
+is France).
+
+Lead: serve the images through our own proxy, under a URL that hides the code.
