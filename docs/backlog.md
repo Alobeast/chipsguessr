@@ -23,3 +23,11 @@ origin `*`, which Chrome 158 rejects. `test/support/chrome_storage_clear_fix.rb`
 sends the test server's origin instead.
 
 Lead: remove the workaround once a Capybara release fixes the reset.
+
+## Miscategorized products in en:crisps
+
+Some Open Food Facts products in `en:crisps` are not chips, e.g. `00001422`,
+"Le Jambon de nos Régions" (Fleury Michon), a ham. The snapshot keeps them.
+
+Lead: exclude them later (a list of codes, or a check on other categories)
+when building the Chips import.
