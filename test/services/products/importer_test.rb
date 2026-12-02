@@ -62,6 +62,16 @@ module Products
       assert_equal 0, link_count
     end
 
+    test "the import stores the countries of the barcode's GS1 prefix" do
+      import [
+        product(code: "4903015560230", iso_codes: [ "FR" ]),
+        product(code: "00001422", iso_codes: [ "FR" ])
+      ]
+
+      assert_equal %w[JP], Product.find_by!(code: "4903015560230").gs1_iso_codes
+      assert_equal [], Product.find_by!(code: "00001422").gs1_iso_codes
+    end
+
     private
       def import(products)
         Tempfile.create([ "chips", ".json" ]) do |file|
