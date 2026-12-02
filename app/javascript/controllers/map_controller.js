@@ -14,8 +14,14 @@ const WORLD_BOUNDS = latLngBounds([ -90, -180 ], [ 90, 180 ])
 const ZOOM_SNAP = 0
 const ZOOM_DELTA = 0.5
 
+// After a guess: the countries of sale, the guessed country, and the whole map.
+const SOLD_IN_CLASS = "sold-in"
+const GUESSED_CLASS = "guessed"
+const REVEALED_CLASS = "revealed"
+
 // Shows the countries from a GeoJSON URL, without tiles. Clicking a country
 // puts its code in the guess form and submits it (Turbo shows the result).
+// Once the result reveals the answer, the map colours it and stops submitting.
 export default class extends Controller {
   static values = { url: String }
 
@@ -32,7 +38,7 @@ export default class extends Controller {
     const collection = await response.json()
     if (!this.map) return // disconnected while loading
 
-    const countries = geoJSON(collection, {
+    const countries = this.countries = geoJSON(collection, {
       style: COUNTRY_STYLE,
       onEachFeature: (feature, layer) => {
         layer.on({
@@ -60,9 +66,22 @@ export default class extends Controller {
   }
 
   guess(isoCode) {
+    if (this.revealed) return
+
     const form = document.getElementById(GUESS_FORM_ID)
     form.elements.guess.value = isoCode
     form.requestSubmit()
+  }
+
+  reveal({ detail: { isoCodes, guess } }) {
+    this.revealed = true
+    this.element.classList.add(REVEALED_CLASS)
+    this.countries?.eachLayer((layer) => {
+      const isoCode = layer.feature.properties.iso_code
+      const element = layer.getElement()
+      element.classList.toggle(SOLD_IN_CLASS, isoCodes.includes(isoCode))
+      element.classList.toggle(GUESSED_CLASS, isoCode === guess)
+    })
   }
 
   // Gives the frame the shape of the projected world, so the world fills it (see the CSS).

@@ -5,4 +5,6 @@
   <p class="result-product"><strong><%= product.name %></strong> · <%= product.brand %></p>
   <p class="result-details">Sold in: <%= countries_of_sale(product) %></p>
   <p class="result-link"><%= link_to "View on Open Food Facts", product_page_url(product), target: "_blank", rel: "noopener" %></p>
+  <%# The answer is already given: the map can now colour the countries of sale. %>
+  <%= tag.div data: { controller: "reveal", reveal_iso_codes_value: product.countries.order(:iso_code).pluck(:iso_code), reveal_guess_value: guess.iso_code } %>
 <% end %>
