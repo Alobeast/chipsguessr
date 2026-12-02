@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Writes db/data/open_food_facts/chips.json from the Open Food Facts Parquet export.
+#
+# Usage: OFF_USER_AGENT="ChipsGuessr/0.1 (contact email)" script/open_food_facts/chips_snapshot [revision]
+# Without a revision, it uses the latest export. With the revision written in the
+# README, it rebuilds the committed file, unless the OFF countries taxonomy
+# (always read live) has changed since.
+# Needs curl and DuckDB (brew install duckdb). See db/data/open_food_facts/README.md.
+set -euo pipefail
+
+DATASET="openfoodfacts/product-database"
+TAXONOMY_URL="https://static.openfoodfacts.org/data/taxonomies/countries.json"
+
+: "${OFF_USER_AGENT:?Set OFF_USER_AGENT to \"ChipsGuessr/0.1 (contact email)\", as OFF asks}"
+command -v duckdb > /dev/null || { echo "DuckDB is missing: brew install duckdb" >&2; exit 1; }
+
+cd "$(dirname "$0")/../.."
+work_dir="$(mktemp -d)"
+trap 'rm -rf "$work_dir"' EXIT
+
+curl -fsS --compressed -A "$OFF_USER_AGENT" -o "$work_dir/countries.json" "$TAXONOMY_URL"
+
+revision="${1:-$(curl -fsS "https://huggingface.co/api/datasets/$DATASET" | duckdb -no-agent -noheader -list -c "SELECT sha FROM read_json('/dev/stdin')")}"
+echo "Export revision: $revision ($(curl -fsS "https://huggingface.co/api/datasets/$DATASET/revision/$revision" | duckdb -no-agent -noheader -list -c "SELECT lastModified FROM read_json('/dev/stdin')"))"
+PARQUET_URL="https://huggingface.co/datasets/$DATASET/resolve/$revision/food.parquet"
+
+# Resolve the Hugging Face URL once: every ranged read through it counts against
+# its rate limit, while the signed CDN URL it redirects to does not.
+headers="$(curl -fsSI "$PARQUET_URL")"
+cdn_url="$(awk 'tolower($1) == "location:" { print $2 }' <<< "$headers" | tr -d '\r')"
+[ -n "$cdn_url" ] || { echo "No redirect from $PARQUET_URL" >&2; exit 1; }
+
+duckdb -no-agent \
+  -cmd "SET VARIABLE parquet_url = '${cdn_url//\'/\'\'}'" \
+  -cmd "SET VARIABLE taxonomy_path = '$work_dir/countries.json'" \
+  -c ".read script/open_food_facts/chips_snapshot.sql"
+
+echo "SHA-256: $(shasum -a 256 db/data/open_food_facts/chips.json | cut -d' ' -f1)"
