@@ -13,6 +13,7 @@ module ActiveSupport
     fixtures :all
 
     include GeometryHelpers
+    include ProductHelpers
 
     # Add more helper methods to be used by all tests here...
   end

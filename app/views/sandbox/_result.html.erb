@@ -2,4 +2,7 @@
   <p class="result-verdict"><%= result.correct ? "Correct!" : "Wrong" %></p>
   <p class="result-details"><%= guess.name %> · <%= distance_in_km(result.distance_meters) %></p>
   <p class="result-score">Score: <strong><%= result.score %></strong></p>
+  <p class="result-product"><strong><%= product.name %></strong> · <%= product.brand %></p>
+  <p class="result-details">Sold in: <%= countries_of_sale(product) %></p>
+  <p class="result-link"><%= link_to "View on Open Food Facts", product_page_url(product), target: "_blank", rel: "noopener" %></p>
 <% end %>
