@@ -3,7 +3,8 @@ module Products
   #
   # Products are upserted by code and their countries are replaced, so the import
   # can be run again. ISO codes without a Country are ignored; a product left with
-  # no known country is skipped. Everything happens in one transaction.
+  # no known country is skipped. Each product also stores the countries of its
+  # barcode's GS1 prefix. Everything happens in one transaction.
   class Importer
     ATTRIBUTES = %w[code name lang brand image_url].freeze
     REASON_NO_KNOWN_COUNTRY = :no_known_country
@@ -41,7 +42,8 @@ module Products
           unknown.each { |iso_code| @unknown_iso_codes[iso_code] += 1 }
 
           if known.any?
-            { attributes: entry.slice(*ATTRIBUTES), country_ids: @country_ids.values_at(*known) }
+            attributes = entry.slice(*ATTRIBUTES).merge("gs1_iso_codes" => Barcodes::Gs1Country.call(entry.fetch("code")))
+            { attributes:, country_ids: @country_ids.values_at(*known) }
           else
             @skipped << { code: entry.fetch("code"), reason: REASON_NO_KNOWN_COUNTRY }
             nil
