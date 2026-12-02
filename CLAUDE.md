@@ -8,7 +8,7 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
 
 - Data:
   - Country borders: Natural Earth "Admin 0 – Countries" 1:50m (v5.1.2), committed in `db/data/natural_earth/` and imported into `countries` by `Countries::Importer`. Overseas territories stay in their country (see `docs/backlog.md`).
-  - Planned: Open Food Facts (chips category) for products and countries of sale.
+  - Chips: an Open Food Facts snapshot of the `en:crisps` category, committed in `db/data/open_food_facts/` (built by `script/open_food_facts/chips_snapshot`) and imported into `products` and `countries_products` by `Products::Importer`.
 - Spatial queries will use PostGIS (Postgres 18). PostGIS is enabled (migration `EnablePostgis`) and Active Record uses the `postgis` adapter (cache, queue and cable stay on `postgresql`). Spatial conventions:
   - Spatial columns are `geography` (distances in meters), SRID 4326.
   - Borders are always `MultiPolygon`.
@@ -58,6 +58,7 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
 - `bin/dev`: start the dev server (plain `rails server`; no Procfile, no JS/CSS build step)
 - `bin/ci`: run the full local CI pipeline defined in `config/ci.rb` (setup, rubocop, bundler-audit, importmap audit, brakeman, tests, seed replant, system tests)
 - `bin/rails countries:import`: import country borders from `db/data/natural_earth/` (idempotent, upsert by ISO code). In production the user runs `bin/kamal app exec 'bin/rails countries:import'`.
+- `bin/rails products:import`: import chips from `db/data/open_food_facts/chips.json` (idempotent, upsert by code, replaces each product's countries; run it after `countries:import`). In production the user runs `bin/kamal app exec 'bin/rails products:import'`.
 - `bin/rails test`: unit/integration tests
 - `bin/rails test:system`: system tests (headless Chrome)
 - `bin/rails test test/models/foo_test.rb:42`: a single file or a single test by line
