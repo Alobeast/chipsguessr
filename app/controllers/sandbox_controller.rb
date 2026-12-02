@@ -1,6 +1,6 @@
 class SandboxController < ApplicationController
   def show
-    @product = Product.sold_in_few_countries.order(Arel.sql("RANDOM()")).first
+    @product = Product.playable.order(Arel.sql("RANDOM()")).first
   end
 
   # The answer is read on the server, from the product's countries: the page never holds it.
