@@ -30,6 +30,16 @@ class ProductTest < ActiveSupport::TestCase
     assert_equal [ product ], france.reload.products.to_a
   end
 
+  test "sold_in_few_countries keeps the products sold in 1 to 3 countries" do
+    countries = %w[AA BB CC DD].each_with_index.map { |iso_code, index| create_equator_country(iso_code, lon: index * 2) }
+    one = create_product(code: "1", countries: countries.first(1))
+    three = create_product(code: "3", countries: countries.first(3))
+    create_product(code: "4", countries: countries)
+    create_product(code: "0", countries: [])
+
+    assert_equal [ one, three ], Product.sold_in_few_countries.order(:code).to_a
+  end
+
   private
     def valid_attributes
       {
