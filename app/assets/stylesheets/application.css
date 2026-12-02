@@ -134,6 +134,24 @@ body {
   background: var(--sea);
 }
 
+/* After a guess. CSS fill and stroke win over the SVG attributes set by Leaflet. */
+.sandbox-map .leaflet-interactive.sold-in {
+  fill: var(--correct);
+}
+
+.sandbox-map .leaflet-interactive.guessed {
+  stroke: var(--wrong);
+  stroke-width: 3px;
+}
+
+.sandbox-map .leaflet-interactive.guessed.sold-in {
+  stroke: var(--ink);
+}
+
+.sandbox-map.revealed .leaflet-interactive {
+  cursor: default;
+}
+
 .sandbox-result:empty {
   display: none;
 }

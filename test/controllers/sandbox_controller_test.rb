@@ -91,4 +91,19 @@ class SandboxControllerTest < ActionDispatch::IntegrationTest
       assert_select "template", text: /\bScore: 5000\b/
     end
   end
+
+  test "after the guess, the result holds the iso codes of the countries of sale and the guess, for the map" do
+    create_equator_country("AA", lon: 0, name: "Alpha")
+    product = create_product(code: "0001", countries: [
+      create_equator_country("DD", lon: 4, name: "Delta"),
+      create_equator_country("CC", lon: 2, name: "Charlie")
+    ])
+
+    post "/sandbox/guess", params: { product_id: product.id, guess: "AA" }, as: :turbo_stream
+
+    assert_turbo_stream action: "update", target: "result" do
+      assert_select "template [data-controller=reveal][data-reveal-iso-codes-value=?][data-reveal-guess-value=?]",
+        '["CC","DD"]', "AA"
+    end
+  end
 end
