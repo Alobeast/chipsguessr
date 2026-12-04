@@ -9,13 +9,13 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-/* "Snack pop": a filled page in crisp-packet colours. */
+/* "Snack pop": a filled page in crisp-packet colours. Two colours live elsewhere:
+   the land (#f7e7b4), set by Leaflet from map_controller.js, and the waves (#17717a),
+   inside the sea's data URI below, where CSS variables cannot go. */
 :root {
   --mustard: #f2b705;
   --ink: #1e1b16;
   --sea: #0f5c63;
-  --wave: #17717a;
-  --land: #f7e7b4;
   --land-shadow: #0a4247;
   --sold-in: #3fb27f;
   --guess: #d7263d;
