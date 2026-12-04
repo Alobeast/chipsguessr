@@ -14,6 +14,7 @@ module ActiveSupport
 
     include GeometryHelpers
     include ProductHelpers
+    include DatabaseHelpers
 
     # Add more helper methods to be used by all tests here...
   end
