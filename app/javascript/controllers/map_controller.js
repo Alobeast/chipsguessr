@@ -25,6 +25,8 @@ const REVEALED_CLASS = "revealed"
 // The line from a wrong guess to the closest country of sale (styled in the CSS).
 // It takes no clicks: a click on the map still leads to the next round.
 const LINE_STYLE = { className: "guess-line", interactive: false }
+// A light casing under the dashed line, so that it stands out on the sea too.
+const LINE_CASING_STYLE = { className: "guess-line-casing", interactive: false }
 const DOT_RADIUS = 6
 const SALE_DOT_STYLE = { className: "guess-line-sale", radius: DOT_RADIUS, interactive: false }
 const GUESS_DOT_STYLE = { className: "guess-line-guess", radius: DOT_RADIUS, interactive: false }
@@ -104,6 +106,7 @@ export default class extends Controller {
   // Segments (two when the line crosses the antimeridian), a dot at each end, and
   // the distance in a pill, in the middle of the longest segment.
   drawLine({ segments, guess, sale, label }) {
+    polyline(segments, LINE_CASING_STYLE).addTo(this.map)
     polyline(segments, LINE_STYLE).addTo(this.map)
     circleMarker(guess, GUESS_DOT_STYLE).addTo(this.map)
     circleMarker(sale, SALE_DOT_STYLE).addTo(this.map)

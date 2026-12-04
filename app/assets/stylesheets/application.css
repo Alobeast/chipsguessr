@@ -9,13 +9,14 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-/* "Snack pop": a filled page in crisp-packet colours. Two colours live elsewhere:
-   the land (#f7e7b4), set by Leaflet from map_controller.js, and the waves (#17717a),
+/* "Snack pop": a filled page in crisp-packet colours. The land fill is set by
+   Leaflet from map_controller.js (same #f7e7b4), and the waves (#17717a) live
    inside the sea's data URI below, where CSS variables cannot go. */
 :root {
   --mustard: #f2b705;
   --ink: #1e1b16;
   --sea: #0f5c63;
+  --land: #f7e7b4;
   --land-shadow: #0a4247;
   --sold-in: #3fb27f;
   --guess: #d7263d;
@@ -343,7 +344,15 @@ a {
   stroke: var(--ink);
 }
 
-/* The line from a wrong guess to the closest country of sale. */
+/* The line from a wrong guess to the closest country of sale: a dark dashed line
+   on a light casing, so that it shows on the dark sea as well as on the land. */
+.game-map .guess-line-casing {
+  fill: none;
+  stroke: var(--land);
+  stroke-width: 8px;
+  stroke-linecap: round;
+}
+
 .game-map .guess-line {
   fill: none;
   stroke: var(--ink);
