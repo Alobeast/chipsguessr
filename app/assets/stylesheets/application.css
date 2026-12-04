@@ -343,6 +343,50 @@ a {
   stroke: var(--ink);
 }
 
+/* The line from a wrong guess to the closest country of sale. */
+.game-map .guess-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4px;
+  stroke-dasharray: 8 10;
+  stroke-linecap: round;
+}
+
+.game-map .guess-line-sale,
+.game-map .guess-line-guess {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  fill-opacity: 1;
+}
+
+.game-map .guess-line-sale {
+  fill: var(--sold-in);
+}
+
+.game-map .guess-line-guess {
+  fill: var(--guess);
+}
+
+/* Leaflet positions the divIcon with a transform: the pill inside it is centred
+   on the middle of the line. */
+.game-map .guess-line-label {
+  width: 0;
+  height: 0;
+}
+
+.game-map .guess-line-pill {
+  display: block;
+  width: max-content;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--mustard);
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
 .game-map.revealed .leaflet-interactive {
   cursor: default;
 }
