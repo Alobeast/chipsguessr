@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and clicks on a world map. The score depends on the distance between the click and the nearest country where the product is sold (0 km if the click is inside one of those countries).
 
 - Data:
-  - Country borders: Natural Earth "Admin 0 – Countries" 1:50m (v5.1.2), committed in `db/data/natural_earth/` and imported into `countries` by `Countries::Importer`. Overseas territories stay in their country (see `docs/backlog.md`).
+  - Country borders: Natural Earth "Admin 0 – Countries" 1:50m (v5.1.2), committed in `db/data/natural_earth/` and imported into `countries` by `Countries::Importer`. Overseas territories stay in their country (see issue #20).
   - Chips: an Open Food Facts snapshot of the `en:crisps` category, committed in `db/data/open_food_facts/` (built by `script/open_food_facts/chips_snapshot`) and imported into `products` and `countries_products` by `Products::Importer`.
 - Spatial queries will use PostGIS (Postgres 18). PostGIS is enabled (migration `EnablePostgis`) and Active Record uses the `postgis` adapter (cache, queue and cable stay on `postgresql`). Spatial conventions:
   - Spatial columns are `geography` (distances in meters), SRID 4326.
@@ -28,7 +28,8 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
 ## TDD workflow (one brick at a time)
 
 1. **Rules first.** The user defines the expected behaviour in plain words, with concrete
-   examples. Don't write tests until the rules are agreed. Deferred ideas go in `docs/backlog.md`.
+   examples. Don't write tests until the rules are agreed. Deferred ideas become GitHub issues
+   (see "Working from issues").
 2. **Branch.** Every change (code or docs) goes on a branch from an up-to-date `main`.
    Never commit directly on `main`: it is always green and every push to it deploys.
 3. **Red.** Write only the tests, no implementation. Propose them first (plan mode),
@@ -46,6 +47,25 @@ ChipsGuessr is GeoGuessr for bags of chips. The player sees a chips package and 
 7. **Ship.** Commit the implementation separately. Open a PR with `gh`
    (rules + tests-first in the description). The user merges with a merge commit, never squash,
    to keep the red → green history.
+
+## Working from issues
+
+The backlog lives in GitHub Issues, used through `gh` (no MCP server). Labels: `ready` (can be
+picked), `ux`, `bug`, `data`.
+
+- **"what's next?"**: list the open issues labelled `ready`
+  (`gh issue list --label ready --state open`), with a one-line summary of each.
+- **"work on #N"**:
+  1. Read the issue (`gh issue view N`).
+  2. Branch `N-short-slug` from an up-to-date `main`.
+  3. Show the plan and the red tests, then wait for the user's approval.
+  4. Red commit, green commit, refactor (TDD workflow above).
+  5. Try it with Playwright.
+  6. Stop with a short report. The user pushes.
+  7. Once the branch is pushed, open the PR with `Closes #N` in its description.
+- If the issue is unclear, ask in the plan instead of guessing.
+- New deferred ideas become issues (`gh issue create`, with a label, not `ready`). The user
+  decides what is `ready`.
 
 ## Conventions
 
