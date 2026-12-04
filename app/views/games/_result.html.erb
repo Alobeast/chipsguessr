@@ -8,5 +8,12 @@
   <%# The answer is already given: the map can now colour the countries of sale. %>
   <%= tag.div data: { controller: "reveal", reveal_iso_codes_value: product.countries.order(:iso_code).pluck(:iso_code), reveal_guess_value: guess.iso_code } %>
   <%= link_to game.finished? ? "See the summary" : "Next round", root_path,
-        class: "game-button result-next", data: { turbo_prefetch: false } %>
+        class: "game-button result-next", data: { controller: "next-round", turbo_prefetch: false } %>
+  <p class="result-hint">
+    Click the map or press Enter <%= game.finished? ? "to see the summary" : "for the next round" %>
+  </p>
+  <% if next_product %>
+    <%# Loaded now, so that the next packet appears at once. %>
+    <%= image_tag next_product.image_url, alt: "", hidden: true, class: "result-preload" %>
+  <% end %>
 <% end %>

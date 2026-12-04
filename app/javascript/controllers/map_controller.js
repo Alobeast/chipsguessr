@@ -23,8 +23,9 @@ const GUESSED_CLASS = "guessed"
 const REVEALED_CLASS = "revealed"
 
 // Shows the countries from a GeoJSON URL, without tiles. Clicking a country
-// puts its code in the guess form and submits it (Turbo shows the result).
-// Once the result reveals the answer, the map colours it and stops submitting.
+// puts its code in the guess form and submits it, once (Turbo shows the result).
+// Once the result reveals the answer, the map colours it and reports its clicks
+// (chips:map-click), which lead to the next round.
 export default class extends Controller {
   static values = { url: String }
 
@@ -51,6 +52,10 @@ export default class extends Controller {
         })
       }
     }).addTo(this.map)
+    // Clicks on a country bubble up to the map too.
+    this.map.on("click", () => {
+      if (this.revealed) window.dispatchEvent(new CustomEvent("chips:map-click"))
+    })
 
     this.bounds = MAP_BOUNDS
     // Leaflet draws the SVG shapes only once the map has a view.
@@ -68,7 +73,9 @@ export default class extends Controller {
   }
 
   guess(isoCode) {
-    if (this.revealed) return
+    // One guess per page: a second click (or a double-click) would race the first.
+    if (this.submitted) return
+    this.submitted = true
 
     const form = document.getElementById(GUESS_FORM_ID)
     form.elements.guess.value = isoCode

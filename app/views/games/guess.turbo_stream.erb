@@ -1,2 +1,2 @@
-<%= turbo_stream.update "result", partial: "games/result", locals: { guess: @guess, result: @result, product: @product, game: @game } %>
+<%= turbo_stream.update "result", partial: "games/result", locals: { guess: @guess, result: @result, product: @product, game: @game, next_product: @next_product } %>
 <%= turbo_stream.update "total", "Total: #{@game.total_score}" %>
