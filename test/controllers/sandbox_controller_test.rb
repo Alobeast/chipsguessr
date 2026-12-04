@@ -106,4 +106,33 @@ class SandboxControllerTest < ActionDispatch::IntegrationTest
         '["CC","DD"]', "AA"
     end
   end
+
+  test "the header shows the crisp logo, ChipsGuessr and the question, and the UI never says Sandbox" do
+    create_product(code: "0001", countries: [ create_equator_country("AA", lon: 0, name: "Alpha") ])
+
+    get "/"
+
+    assert_select "header img[src=?][alt='']", "/icon.svg"
+    assert_select "header", text: /ChipsGuessr/
+    assert_select "header h1", text: "Where are these chips sold?"
+    assert_select "header a", text: "New chips"
+    assert_no_match(/sandbox/i, css_select("body").text)
+  end
+
+  test "the font is self-hosted: Bricolage Grotesque woff2 files, no Google Fonts" do
+    get "/"
+    assert_no_match(/fonts\.(googleapis|gstatic)\.com/, response.body)
+
+    stylesheets = css_select("link[rel=stylesheet]").map { |link| link["href"] }.map do |href|
+      get href
+      response.body
+    end.join("\n")
+    assert_match(/font-family:\s*"Bricolage Grotesque"/, stylesheets)
+    font_urls = stylesheets.scan(/url\("?([^")]+\.woff2)"?\)/).flatten
+    assert_not_empty font_urls
+
+    get font_urls.first
+    assert_response :ok
+    assert_equal "font/woff2", response.media_type
+  end
 end
