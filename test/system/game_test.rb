@@ -48,6 +48,28 @@ class GameTest < ApplicationSystemTestCase
     assert_text "Round 1 / 5"
   end
 
+  test "a wrong guess draws a line to the closest country of sale, a correct guess draws none" do
+    visit "/"
+    click_on "Play"
+    answer = country_of(current_product)
+    wrong = (%w[QA QB QC QD QE] - [ answer ]).first
+
+    find("[data-iso-code='#{wrong}']").click
+
+    assert_text "Wrong"
+    assert_selector ".guess-line"
+    assert_selector ".guess-line-sale"
+    assert_selector ".guess-line-guess"
+    assert_selector ".guess-line-label", text: /\d+ km/
+
+    click_on "Next round"
+    assert_text "Round 2 / 5"
+    find("[data-iso-code='#{country_of(current_product)}']").click
+
+    assert_text "Correct!"
+    assert_no_selector ".guess-line"
+  end
+
   test "after the reveal, a click on the map goes to the next round" do
     play_first_round
     wait_past_the_guard
