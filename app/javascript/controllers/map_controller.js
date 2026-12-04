@@ -4,13 +4,15 @@ import { map as createMap, geoJSON, latLngBounds } from "leaflet"
 // The guess form rendered next to the map by sandbox/show.
 const GUESS_FORM_ID = "guess-form"
 
-const COUNTRY_STYLE = { color: "#5b6770", weight: 1, fillColor: "#efe9d8", fillOpacity: 1 }
-const HOVERED_COUNTRY_STYLE = { fillColor: "#f2b134" }
+// "Sticker" countries: land with dark borders (the sea and the shadow are in the CSS).
+// Strokes are in screen pixels: thin borders, so that small islands keep their shape.
+const COUNTRY_STYLE = { color: "#1e1b16", weight: 1, fillColor: "#f7e7b4", fillOpacity: 1 }
+const HOVERED_COUNTRY_STYLE = { fillColor: "#ffd45c" }
 
 // The inhabited world: from 60°S, below the southern tip of every country but
 // Antarctica, to the north of Greenland. The map shows it whole, and panning stops there.
 const MAP_BOUNDS = latLngBounds([ -60, -180 ], [ 84, 180 ])
-// Free fractional zoom, so that the map bounds fill the frame exactly;
+// Free fractional zoom, so that the map bounds fit the panel exactly;
 // the zoom buttons and the wheel still step by half a level.
 const ZOOM_SNAP = 0
 const ZOOM_DELTA = 0.5
@@ -51,7 +53,6 @@ export default class extends Controller {
     }).addTo(this.map)
 
     this.bounds = MAP_BOUNDS
-    this.matchMapAspectRatio()
     // Leaflet draws the SVG shapes only once the map has a view.
     this.showMapBounds()
     this.map.on("resize", () => this.showMapBounds())
@@ -85,16 +86,7 @@ export default class extends Controller {
     })
   }
 
-  // Gives the frame the shape of the projected map bounds, so they fill it (see the CSS).
-  matchMapAspectRatio() {
-    const northWest = this.map.project(this.bounds.getNorthWest(), 0)
-    const southEast = this.map.project(this.bounds.getSouthEast(), 0)
-    const ratio = (southEast.x - northWest.x) / (southEast.y - northWest.y)
-    this.element.style.setProperty("--map-aspect-ratio", ratio)
-    this.map.invalidateSize()
-  }
-
-  // Fits the map bounds in the frame and forbids zooming out beyond that view.
+  // Fits the map bounds in the panel (the sea fills the rest) and forbids zooming out beyond that view.
   showMapBounds() {
     this.map.setMinZoom(0)
     this.map.fitBounds(this.bounds, { animate: false })
