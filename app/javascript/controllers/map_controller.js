@@ -7,8 +7,9 @@ const GUESS_FORM_ID = "guess-form"
 const COUNTRY_STYLE = { color: "#5b6770", weight: 1, fillColor: "#efe9d8", fillOpacity: 1 }
 const HOVERED_COUNTRY_STYLE = { fillColor: "#f2b134" }
 
-// Panning stops at the edges of the world.
-const WORLD_BOUNDS = latLngBounds([ -90, -180 ], [ 90, 180 ])
+// The inhabited world: from 60°S, below the southern tip of every country but
+// Antarctica, to the north of Greenland. The map shows it whole, and panning stops there.
+const MAP_BOUNDS = latLngBounds([ -60, -180 ], [ 84, 180 ])
 // Free fractional zoom, so that the world fills the frame exactly;
 // the zoom buttons and the wheel still step by half a level.
 const ZOOM_SNAP = 0
@@ -30,7 +31,7 @@ export default class extends Controller {
       attributionControl: false,
       zoomSnap: ZOOM_SNAP,
       zoomDelta: ZOOM_DELTA,
-      maxBounds: WORLD_BOUNDS,
+      maxBounds: MAP_BOUNDS,
       maxBoundsViscosity: 1
     })
 
@@ -49,7 +50,7 @@ export default class extends Controller {
       }
     }).addTo(this.map)
 
-    this.bounds = countries.getBounds()
+    this.bounds = MAP_BOUNDS
     this.matchWorldAspectRatio()
     // Leaflet draws the SVG shapes only once the map has a view.
     this.showWholeWorld()
