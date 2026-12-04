@@ -9,92 +9,122 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
+/* "Snack pop": a filled page in crisp-packet colours. Two colours live elsewhere:
+   the land (#f7e7b4), set by Leaflet from map_controller.js, and the waves (#17717a),
+   inside the sea's data URI below, where CSS variables cannot go. */
 :root {
-  --ink: #1f2a33;
-  --muted: #6b7680;
-  --sea: #a9cbe0;
-  --correct: #1e7a3c;
-  --correct-bg: #e3f4e8;
-  --wrong: #b3261e;
-  --wrong-bg: #fbe6e4;
+  --mustard: #f2b705;
+  --ink: #1e1b16;
+  --sea: #0f5c63;
+  --land-shadow: #0a4247;
+  --sold-in: #3fb27f;
+  --guess: #d7263d;
+  --guess-fill: #ffb3bc;
+  --accent: #d7263d;
+  --accent-text: #fff;
+  --card: #1e1b16;
+  --card-text: #fff6d6;
+  --sticker: #fff;
+  --hard-shadow: 6px 6px 0 var(--ink);
+  --side-width: 340px;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: #f6f4ee;
+  background: var(--mustard);
 }
 
+a {
+  color: inherit;
+}
+
+/* Page: the header, then the packet column and the map, which fill the screen. */
 .sandbox {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem 2rem;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  padding: 1rem 1.5rem 0;
 }
 
 .sandbox-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
-  margin-bottom: 1rem;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.sandbox-logo {
+  width: 44px;
+  height: 44px;
 }
 
 .sandbox-brand {
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .sandbox-prompt {
-  margin: 0;
-  font-size: 1.5rem;
+  margin: 0 0 0 0.5rem;
+  font-size: 1.35rem;
   font-weight: 600;
 }
 
 .sandbox-button {
   margin-left: auto;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--ink);
-  border-radius: 6px;
-  color: var(--ink);
+  padding: 0.5rem 1.25rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 800;
   text-decoration: none;
-  font-size: 0.95rem;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .sandbox-button:hover {
-  background: var(--ink);
-  color: #fff;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-/* The chips packet next to the map; stacked on narrow screens. */
 .sandbox-play {
-  display: flex;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--side-width) 1fr;
   gap: 1.5rem;
-  align-items: flex-start;
-  justify-content: center;
 }
 
-/* The packet, then the result once guessed. */
+/* The packet as a white sticker, then the result in a dark card. */
 .sandbox-side {
-  flex: 0 0 16rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem 0.75rem 0.25rem;
 }
 
 .sandbox-packet {
   margin: 0;
+  padding: 0.75rem;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--sticker);
+  box-shadow: var(--hard-shadow);
+  transform: rotate(-2deg);
   text-align: center;
 }
 
 .sandbox-packet img {
   display: block;
   max-width: 100%;
-  max-height: 40dvh;
+  max-height: 32dvh;
   margin: 0 auto;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
 }
 
 .sandbox-packet figcaption {
@@ -102,72 +132,25 @@ body {
   font-size: 0.75rem;
 }
 
-.sandbox-packet figcaption a,
-.site-footer a {
-  color: var(--muted);
-}
-
-@media (max-width: 48rem) {
-  .sandbox-play {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .sandbox-side {
-    flex-basis: auto;
-  }
-
-  .sandbox-packet img {
-    max-height: 12rem;
-  }
-}
-
-/* Countries on a plain sea, no tiles. The map controller sets the aspect ratio
-   of the map bounds, so that they fill the frame on any screen. */
-.sandbox-map {
-  --map-aspect-ratio: 1.6;
-  aspect-ratio: var(--map-aspect-ratio);
-  /* The screen height minus room for the header and the footer. */
-  flex: 0 1 auto;
-  width: min(100%, calc((100dvh - 9rem) * var(--map-aspect-ratio)));
-  border-radius: 8px;
-  background: var(--sea);
-}
-
-/* After a guess. CSS fill and stroke win over the SVG attributes set by Leaflet. */
-.sandbox-map .leaflet-interactive.sold-in {
-  fill: var(--correct);
-}
-
-.sandbox-map .leaflet-interactive.guessed {
-  stroke: var(--wrong);
-  stroke-width: 3px;
-}
-
-.sandbox-map .leaflet-interactive.guessed.sold-in {
-  stroke: var(--ink);
-}
-
-.sandbox-map.revealed .leaflet-interactive {
-  cursor: default;
+.sandbox-result {
+  margin-top: 1.5rem;
 }
 
 .sandbox-result:empty {
   display: none;
 }
 
-.sandbox-result {
-  margin-top: 1rem;
-}
-
 .sandbox-empty {
-  color: var(--muted);
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .result {
-  padding: 0.6rem 0.9rem;
-  border-left: 6px solid;
-  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--card-text);
+  box-shadow: var(--hard-shadow);
   text-align: center;
 }
 
@@ -175,43 +158,137 @@ body {
   margin: 0.2rem 0;
 }
 
-.result-correct {
-  border-color: var(--correct);
-  background: var(--correct-bg);
-}
-
-.result-wrong {
-  border-color: var(--wrong);
-  background: var(--wrong-bg);
-}
-
+/* Red text on the dark card is below 4.5:1: the wrong verdict uses the light pink. */
 .result-verdict {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 800;
 }
 
 .result-correct .result-verdict {
-  color: var(--correct);
+  color: var(--sold-in);
 }
 
 .result-wrong .result-verdict {
-  color: var(--wrong);
-}
-
-.result-details {
-  color: var(--muted);
+  color: var(--guess-fill);
 }
 
 .result-score strong {
-  font-size: 1.75rem;
+  font-size: 2rem;
+  font-weight: 800;
 }
 
 .result .result-product {
   margin-top: 0.6rem;
 }
 
+/* The map: "Sticker" countries on a sea with waves (the waves do not pan with the map). */
+.sandbox-map {
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  background-color: var(--sea);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 8 Q10 3 20 8 T40 8' fill='none' stroke='%2317717A' stroke-width='1.5'/%3E%3C/svg%3E");
+  font-family: inherit;
+}
+
+/* Leaflet makes the map focusable: show the focus to keyboard users only. */
+.sandbox-map:focus {
+  outline: none;
+}
+
+.sandbox-map:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.sandbox-map .leaflet-overlay-pane svg {
+  filter: drop-shadow(3px 3px 0 var(--land-shadow));
+}
+
+/* After a guess. CSS fill and stroke win over the SVG attributes set by Leaflet. */
+.sandbox-map .leaflet-interactive.sold-in {
+  fill: var(--sold-in);
+}
+
+/* The pink fill already marks the guess: a moderate outline keeps small shapes readable. */
+.sandbox-map .leaflet-interactive.guessed {
+  fill: var(--guess-fill);
+  stroke: var(--guess);
+  stroke-width: 2.5px;
+}
+
+.sandbox-map .leaflet-interactive.guessed.sold-in {
+  fill: var(--sold-in);
+  stroke: var(--ink);
+}
+
+.sandbox-map.revealed .leaflet-interactive {
+  cursor: default;
+}
+
+.sandbox-map .leaflet-bar {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sandbox-map .leaflet-bar a {
+  background: var(--card);
+  color: var(--card-text);
+  border-bottom-color: var(--ink);
+}
+
+.sandbox-map .leaflet-bar a.leaflet-disabled {
+  background: #4a453c;
+  color: #b8ae93;
+}
+
 .site-footer {
-  padding: 0 1.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
   font-size: 0.8rem;
   text-align: center;
+}
+
+/* Narrow screens: the packet column stacks above the map, and the page scrolls. */
+@media (max-width: 48rem) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .sandbox {
+    padding: 0.75rem 1rem 0;
+  }
+
+  .sandbox-prompt {
+    flex-basis: 100%;
+    margin-left: 0;
+    font-size: 1.15rem;
+  }
+
+  .sandbox-button {
+    position: absolute;
+    top: 0.85rem;
+    right: 1rem;
+  }
+
+  .sandbox-play {
+    grid-template-columns: 1fr;
+  }
+
+  .sandbox-side {
+    overflow: visible;
+  }
+
+  .sandbox-packet img {
+    max-height: 30dvh;
+  }
+
+  /* The shape of the map bounds (60°S to 84°N, Web Mercator), so the countries fill the panel. */
+  .sandbox-map {
+    height: auto;
+    aspect-ratio: 1.45;
+  }
 }
