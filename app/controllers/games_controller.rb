@@ -33,6 +33,7 @@ class GamesController < ApplicationController
     @game, @result = played
     store(@game)
     @product = Product.find(@game.product_ids[@game.rounds.size - 1])
+    @next_product = Product.find(@game.current_product_id) unless @game.finished?
   end
 
   private

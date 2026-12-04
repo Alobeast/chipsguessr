@@ -213,6 +213,11 @@ a {
   margin-top: 0.8rem;
 }
 
+.result .result-hint {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+}
+
 /* Before a game: what to do, and Play. */
 .game-welcome {
   align-self: center;
