@@ -48,7 +48,49 @@ class GameTest < ApplicationSystemTestCase
     assert_text "Round 1 / 5"
   end
 
+  test "after the reveal, a click on the map goes to the next round" do
+    play_first_round
+    wait_past_the_guard
+
+    find("#map").click
+
+    assert_text "Round 2 / 5"
+  end
+
+  test "after the reveal, Enter goes to the next round" do
+    play_first_round
+    wait_past_the_guard
+
+    find("#map").send_keys(:enter)
+
+    assert_text "Round 2 / 5"
+  end
+
+  test "a double-click on a country, or a click right after the reveal, never skips the result" do
+    visit "/"
+    click_on "Play"
+
+    find("[data-iso-code='#{country_of(current_product)}']").double_click
+    assert_text "Correct!"
+    find("#map").click # right after the reveal: ignored
+
+    assert_no_text "Round 2 / 5", wait: 1.5
+    assert_text "Correct!"
+  end
+
   private
+    def play_first_round
+      visit "/"
+      click_on "Play"
+      find("[data-iso-code='#{country_of(current_product)}']").click
+      assert_text "Correct!"
+    end
+
+    # Clicks and keys are ignored for 500 ms after the reveal: wait a little longer.
+    def wait_past_the_guard
+      sleep 0.6
+    end
+
     # The product of the round on the page, found from its photo.
     def current_product
       Product.find_by!(image_url: URI(find("img[alt='Chips packet']")[:src]).request_uri)

@@ -85,6 +85,29 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the result tells how to move on and preloads the next packet" do
+    start_game
+    guess "AA", position: 1
+    next_product = Product.find(session_game.product_ids[1])
+
+    assert_turbo_stream action: "update", target: "result" do
+      assert_select "template", text: /Click the map or press Enter for the next round/
+      assert_select "template a[href='/'][data-controller='next-round']", text: "Next round"
+      assert_select "template img.result-preload[hidden][src=?]", next_product.image_url
+    end
+  end
+
+  test "after round 5, the hint points to the summary and nothing is preloaded" do
+    start_game
+    4.times { |index| guess "AA", position: index + 1 }
+    guess "AA", position: 5
+
+    assert_turbo_stream action: "update", target: "result" do
+      assert_select "template", text: /Click the map or press Enter to see the summary/
+      assert_select "template img.result-preload", count: 0
+    end
+  end
+
   test "a second guess on the same round changes nothing" do
     start_game
     product = current_product
@@ -202,5 +225,9 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 
     def country_of(product)
       product.countries.sole.iso_code
+    end
+
+    def session_game
+      Game.from_session(session[:game])
     end
 end
