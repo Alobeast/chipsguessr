@@ -1,4 +1,4 @@
-module SandboxHelper
+module GamesHelper
   METERS_PER_KM = 1000.0
   PHOTO_CREDIT = "Photo: Open Food Facts contributors, CC BY-SA 3.0"
   PHOTO_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/3.0/"

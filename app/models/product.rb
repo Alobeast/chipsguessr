@@ -1,5 +1,5 @@
 class Product < ApplicationRecord
-  # The sandbox only draws products sold in a few countries, so that a guess means something.
+  # A game only draws products sold in a few countries, so that a guess means something.
   FEW_COUNTRIES = 3
 
   has_and_belongs_to_many :countries

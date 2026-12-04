@@ -1,0 +1,11 @@
+<section class="game-welcome">
+  <% if enough_products %>
+    <p class="game-welcome-text">
+      <%= Game::ROUNDS %> packets of crisps from around the world.
+      Click the country where each one is sold: the closer, the higher the score.
+    </p>
+    <%= button_to "Play", game_path, class: "game-button game-button-large" %>
+  <% else %>
+    <p class="game-empty">No chips yet</p>
+  <% end %>
+</section>

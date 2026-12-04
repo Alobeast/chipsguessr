@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 import { map as createMap, geoJSON, latLngBounds } from "leaflet"
 
-// The guess form rendered next to the map by sandbox/show.
+// The guess form rendered next to the map by games/_round.
 const GUESS_FORM_ID = "guess-form"
 
 // "Sticker" countries: land with dark borders (the sea and the shadow are in the CSS).
