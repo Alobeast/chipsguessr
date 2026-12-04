@@ -1,0 +1,21 @@
+<div class="game-play">
+  <div class="game-side">
+    <figure class="game-packet">
+      <%# Never the product name in alt: it would be a hint. %>
+      <%= image_tag product.image_url, alt: "Chips packet" %>
+      <figcaption>
+        <%= link_to GamesHelper::PHOTO_CREDIT, GamesHelper::PHOTO_LICENSE_URL, target: "_blank", rel: "noopener" %>
+      </figcaption>
+    </figure>
+
+    <div id="result" class="game-result"></div>
+  </div>
+
+  <%= tag.div id: "map", class: "game-map", data: { controller: "map", map_url_value: countries_path(format: :geojson), action: "chips:reveal@window->map#reveal" } %>
+</div>
+
+<%# The page sends the round it shows: a guess for any other round changes nothing. %>
+<%= form_with url: guess_game_path, id: "guess-form" do |form| %>
+  <%= form.hidden_field :position, value: game.current_position %>
+  <%= form.hidden_field :guess %>
+<% end %>

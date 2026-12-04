@@ -1,0 +1,15 @@
+<% content_for :head, stylesheet_link_tag("leaflet") %>
+<%# The page follows the game in the session: never show a cached copy as a preview. %>
+<% turbo_exempts_page_from_preview %>
+
+<main class="game">
+  <%= render "games/header", game: @game %>
+
+  <% if @game.nil? %>
+    <%= render "games/welcome", enough_products: @enough_products %>
+  <% elsif @game.finished? %>
+    <%= render "games/summary", game: @game, products: @products, countries: @countries %>
+  <% else %>
+    <%= render "games/round", game: @game, product: @product %>
+  <% end %>
+</main>

@@ -1,0 +1,18 @@
+<header class="game-header">
+  <%# Decorative: the name is written next to it. %>
+  <%= image_tag "/icon.svg", alt: "", class: "game-logo" %>
+  <p class="game-brand">ChipsGuessr</p>
+  <h1 class="game-prompt">Where are these chips sold?</h1>
+
+  <% if game %>
+    <div class="game-status">
+      <% unless game.finished? %>
+        <span class="game-pill">Round <%= game.current_position %> / <%= Game::ROUNDS %></span>
+      <% end %>
+      <span id="total" class="game-pill game-pill-total">Total: <%= game.total_score %></span>
+      <% unless game.finished? %>
+        <%= button_to "New game", game_path, class: "game-button", form_class: "game-new" %>
+      <% end %>
+    </div>
+  <% end %>
+</header>

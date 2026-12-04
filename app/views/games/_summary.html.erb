@@ -1,0 +1,18 @@
+<section class="game-summary">
+  <ol class="game-summary-rounds">
+    <% game.rounds.each_with_index do |round, index| %>
+      <% product = products.fetch(game.product_ids[index]) %>
+      <li class="game-summary-round">
+        <%= image_tag product.image_url, alt: "Chips packet", class: "game-summary-packet" %>
+        <div class="game-summary-product">
+          <strong><%= product.name %></strong> · <%= product.brand %>
+          <span>Your guess: <%= countries[round.guess]&.name || round.guess %> · <%= distance_in_km(round.distance_meters) %></span>
+        </div>
+        <strong class="game-summary-score"><%= round.score %></strong>
+      </li>
+    <% end %>
+  </ol>
+
+  <p class="game-summary-total">Total <strong><%= game.total_score %></strong> / <%= Game::ROUNDS * Rounds::Scorer::CORRECT_SCORE %></p>
+  <%= button_to "Play again", game_path, class: "game-button game-button-large" %>
+</section>

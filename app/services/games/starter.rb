@@ -7,5 +7,9 @@ module Games
       product_ids = Product.playable.order(Arel.sql("RANDOM()")).limit(Game::ROUNDS).ids
       Game.new(product_ids:) if product_ids.size == Game::ROUNDS
     end
+
+    def self.enough_products?
+      Product.playable.limit(Game::ROUNDS).count(:all) == Game::ROUNDS
+    end
   end
 end

@@ -44,7 +44,7 @@ a {
 }
 
 /* Page: the header, then the packet column and the map, which fill the screen. */
-.sandbox {
+.game {
   flex: 1;
   min-height: 0;
   display: grid;
@@ -53,49 +53,77 @@ a {
   padding: 1rem 1.5rem 0;
 }
 
-.sandbox-header {
+.game-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
 }
 
-.sandbox-logo {
+.game-logo {
   width: 44px;
   height: 44px;
 }
 
-.sandbox-brand {
+.game-brand {
   margin: 0;
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.sandbox-prompt {
+.game-prompt {
   margin: 0 0 0 0.5rem;
   font-size: 1.35rem;
   font-weight: 600;
 }
 
-.sandbox-button {
+/* Round, total and New game, on the right of the header. */
+.game-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-left: auto;
+}
+
+.game-pill {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--card-text);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.game-new {
+  margin: 0;
+}
+
+.game-button {
+  display: inline-block;
   padding: 0.5rem 1.25rem;
   border: 3px solid var(--ink);
   border-radius: 999px;
   background: var(--accent);
   color: var(--accent-text);
+  font: inherit;
   font-weight: 800;
   text-decoration: none;
   box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
 }
 
-.sandbox-button:hover {
+.game-button-large {
+  padding: 0.8rem 2.5rem;
+  font-size: 1.4rem;
+}
+
+.game-button:hover {
   transform: translate(1px, 1px);
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-.sandbox-play {
+.game-play {
   min-height: 0;
   display: grid;
   grid-template-columns: var(--side-width) 1fr;
@@ -103,13 +131,13 @@ a {
 }
 
 /* The packet as a white sticker, then the result in a dark card. */
-.sandbox-side {
+.game-side {
   min-height: 0;
   overflow-y: auto;
   padding: 0.5rem 0.75rem 0.75rem 0.25rem;
 }
 
-.sandbox-packet {
+.game-packet {
   margin: 0;
   padding: 0.75rem;
   border: 3px solid var(--ink);
@@ -120,27 +148,27 @@ a {
   text-align: center;
 }
 
-.sandbox-packet img {
+.game-packet img {
   display: block;
   max-width: 100%;
   max-height: 32dvh;
   margin: 0 auto;
 }
 
-.sandbox-packet figcaption {
+.game-packet figcaption {
   margin-top: 0.5rem;
   font-size: 0.75rem;
 }
 
-.sandbox-result {
+.game-result {
   margin-top: 1.5rem;
 }
 
-.sandbox-result:empty {
+.game-result:empty {
   display: none;
 }
 
-.sandbox-empty {
+.game-empty {
   font-size: 1.25rem;
   font-weight: 600;
 }
@@ -181,8 +209,94 @@ a {
   margin-top: 0.6rem;
 }
 
+.result-next {
+  margin-top: 0.8rem;
+}
+
+/* Before a game: what to do, and Play. */
+.game-welcome {
+  align-self: center;
+  justify-self: center;
+  max-width: 34rem;
+  padding: 2rem 2.5rem;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--card-text);
+  box-shadow: var(--hard-shadow);
+  text-align: center;
+}
+
+.game-welcome-text {
+  margin: 0 0 1.5rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.game-welcome .game-empty {
+  margin: 0;
+}
+
+/* After round 5: each round, the total, and Play again. */
+.game-summary {
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 44rem);
+  max-height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 1.25rem 1.5rem;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--card-text);
+  box-shadow: var(--hard-shadow);
+  text-align: center;
+}
+
+.game-summary-rounds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.game-summary-round {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #4a453c;
+}
+
+.game-summary-packet {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--sticker);
+}
+
+.game-summary-product span {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.game-summary-score {
+  font-size: 1.4rem;
+}
+
+.game-summary-total {
+  margin: 1rem 0;
+  font-size: 1.2rem;
+}
+
+.game-summary-total strong {
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+
 /* The map: "Sticker" countries on a sea with waves (the waves do not pan with the map). */
-.sandbox-map {
+.game-map {
   min-height: 0;
   height: 100%;
   box-sizing: border-box;
@@ -194,53 +308,53 @@ a {
 }
 
 /* Leaflet makes the map focusable: show the focus to keyboard users only. */
-.sandbox-map:focus {
+.game-map:focus {
   outline: none;
 }
 
-.sandbox-map:focus-visible {
+.game-map:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-.sandbox-map .leaflet-overlay-pane svg {
+.game-map .leaflet-overlay-pane svg {
   filter: drop-shadow(3px 3px 0 var(--land-shadow));
 }
 
 /* After a guess. CSS fill and stroke win over the SVG attributes set by Leaflet. */
-.sandbox-map .leaflet-interactive.sold-in {
+.game-map .leaflet-interactive.sold-in {
   fill: var(--sold-in);
 }
 
 /* The pink fill already marks the guess: a moderate outline keeps small shapes readable. */
-.sandbox-map .leaflet-interactive.guessed {
+.game-map .leaflet-interactive.guessed {
   fill: var(--guess-fill);
   stroke: var(--guess);
   stroke-width: 2.5px;
 }
 
-.sandbox-map .leaflet-interactive.guessed.sold-in {
+.game-map .leaflet-interactive.guessed.sold-in {
   fill: var(--sold-in);
   stroke: var(--ink);
 }
 
-.sandbox-map.revealed .leaflet-interactive {
+.game-map.revealed .leaflet-interactive {
   cursor: default;
 }
 
-.sandbox-map .leaflet-bar {
+.game-map .leaflet-bar {
   border: 3px solid var(--ink);
   border-radius: 12px;
   overflow: hidden;
 }
 
-.sandbox-map .leaflet-bar a {
+.game-map .leaflet-bar a {
   background: var(--card);
   color: var(--card-text);
   border-bottom-color: var(--ink);
 }
 
-.sandbox-map .leaflet-bar a.leaflet-disabled {
+.game-map .leaflet-bar a.leaflet-disabled {
   background: #4a453c;
   color: #b8ae93;
 }
@@ -258,36 +372,35 @@ a {
     min-height: 100dvh;
   }
 
-  .sandbox {
+  .game {
     padding: 0.75rem 1rem 0;
   }
 
-  .sandbox-prompt {
+  .game-prompt {
     flex-basis: 100%;
     margin-left: 0;
     font-size: 1.15rem;
   }
 
-  .sandbox-button {
-    position: absolute;
-    top: 0.85rem;
-    right: 1rem;
+  .game-status {
+    flex-basis: 100%;
+    margin-left: 0;
   }
 
-  .sandbox-play {
+  .game-play {
     grid-template-columns: 1fr;
   }
 
-  .sandbox-side {
+  .game-side {
     overflow: visible;
   }
 
-  .sandbox-packet img {
+  .game-packet img {
     max-height: 30dvh;
   }
 
   /* The shape of the map bounds (60°S to 84°N, Web Mercator), so the countries fill the panel. */
-  .sandbox-map {
+  .game-map {
     height: auto;
     aspect-ratio: 1.45;
   }
