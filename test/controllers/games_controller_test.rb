@@ -108,6 +108,28 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a wrong guess sends the line to draw, a correct guess does not" do
+    start_game
+    assert_no_match(/reveal-line/, response.body)
+    product = current_product
+    expected = Rounds::Evaluator.call(guess: "AA", answers: [ country_of(product) ])
+
+    guess "AA", position: 1
+
+    line = JSON.parse(css_select("template [data-reveal-line-value]").sole["data-reveal-line-value"])
+    sale_lon = product.countries.sole.boundaries.geometry_n(0).exterior_ring.points.map(&:longitude).max
+    assert_in_delta 40, line.dig("guess", 1), 0.01   # the western border of Alpha
+    assert_in_delta sale_lon, line.dig("sale", 1), 0.01 # the eastern border of the country of sale
+    assert_equal "#{(expected.distance_meters / 1000).round} km", line["label"]
+    assert_equal [ [ line["guess"], line["sale"] ] ], line["segments"]
+
+    get "/"
+    guess country_of(current_product), position: 2
+
+    assert_select "template [data-controller=reveal]"
+    assert_select "template [data-reveal-line-value]", count: 0
+  end
+
   test "a second guess on the same round changes nothing" do
     start_game
     product = current_product

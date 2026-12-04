@@ -13,6 +13,16 @@ module GamesHelper
     product.countries.order(:name).pluck(:name).join(", ")
   end
 
+  # The line from the guess to the closest country of sale, for the map (JSON-friendly).
+  def line_for_map(line, distance_meters)
+    {
+      segments: line.segments,
+      guess: [ line.guess[:lat], line.guess[:lon] ],
+      sale: [ line.sale[:lat], line.sale[:lon] ],
+      label: distance_in_km(distance_meters)
+    }
+  end
+
   # Only shown after the guess: the product page lists the countries of sale.
   def product_page_url(product)
     "#{PRODUCT_PAGE_URL}#{product.code}"

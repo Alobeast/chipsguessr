@@ -6,7 +6,12 @@
   <p class="result-details">Sold in: <%= countries_of_sale(product) %></p>
   <p class="result-link"><%= link_to "View on Open Food Facts", product_page_url(product), target: "_blank", rel: "noopener" %></p>
   <%# The answer is already given: the map can now colour the countries of sale. %>
-  <%= tag.div data: { controller: "reveal", reveal_iso_codes_value: product.countries.order(:iso_code).pluck(:iso_code), reveal_guess_value: guess.iso_code } %>
+  <%= tag.div data: {
+        controller: "reveal",
+        reveal_iso_codes_value: product.countries.order(:iso_code).pluck(:iso_code),
+        reveal_guess_value: guess.iso_code,
+        reveal_line_value: (line_for_map(line, result.distance_meters) if line)
+      }.compact %>
   <%= link_to game.finished? ? "See the summary" : "Next round", root_path,
         class: "game-button result-next", data: { controller: "next-round", turbo_prefetch: false } %>
   <p class="result-hint">

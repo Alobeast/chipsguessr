@@ -34,6 +34,8 @@ class GamesController < ApplicationController
     store(@game)
     @product = Product.find(@game.product_ids[@game.rounds.size - 1])
     @next_product = Product.find(@game.current_product_id) unless @game.finished?
+    # How far off a wrong guess was, drawn on the map (nil for 0 km).
+    @line = Countries::ShortestLine.call(from: @guess.iso_code, to: @product.countries.pluck(:iso_code)) unless @result.correct
   end
 
   private
