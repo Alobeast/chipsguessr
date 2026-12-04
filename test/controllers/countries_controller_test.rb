@@ -33,6 +33,16 @@ class CountriesControllerTest < ActionDispatch::IntegrationTest
     assert_equal [], collection["features"]
   end
 
+  test "Antarctica (AQ) is left out of the map, but stays in the database" do
+    create_equator_country("AA", lon: 0, name: "Alpha")
+    create_equator_country("AQ", lon: 2, name: "Antarctica")
+
+    collection = get_countries_geojson
+
+    assert_equal [ "AA" ], collection["features"].map { |feature| feature.dig("properties", "iso_code") }
+    assert Country.exists?(iso_code: "AQ")
+  end
+
   private
     def create_alpha_and_bravo
       create_equator_country("AA", lon: 0, name: "Alpha")

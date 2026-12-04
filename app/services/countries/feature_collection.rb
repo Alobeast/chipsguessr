@@ -8,6 +8,8 @@ module Countries
     SIMPLIFY_TOLERANCE_DEGREES = 0.05
     # 3 decimals is about 110 m, well below the simplification tolerance.
     COORDINATE_DECIMALS = 3
+    # Left out of the map (they stay in the database): no chips are sold there.
+    HIDDEN_ISO_CODES = %w[AQ].freeze
 
     # json_agg returns NULL when there is no row: COALESCE turns it into [].
     SQL = <<~SQL.freeze
@@ -20,11 +22,12 @@ module Countries
         ) ORDER BY iso_code), '[]'::json)
       )::text
       FROM countries
+      WHERE iso_code NOT IN (?)
     SQL
 
     def self.call
       Country.connection.select_value(
-        ActiveRecord::Base.sanitize_sql_array([ SQL, SIMPLIFY_TOLERANCE_DEGREES, COORDINATE_DECIMALS ])
+        ActiveRecord::Base.sanitize_sql_array([ SQL, SIMPLIFY_TOLERANCE_DEGREES, COORDINATE_DECIMALS, HIDDEN_ISO_CODES ])
       )
     end
   end

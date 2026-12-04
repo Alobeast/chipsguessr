@@ -7,9 +7,10 @@ const GUESS_FORM_ID = "guess-form"
 const COUNTRY_STYLE = { color: "#5b6770", weight: 1, fillColor: "#efe9d8", fillOpacity: 1 }
 const HOVERED_COUNTRY_STYLE = { fillColor: "#f2b134" }
 
-// Panning stops at the edges of the world.
-const WORLD_BOUNDS = latLngBounds([ -90, -180 ], [ 90, 180 ])
-// Free fractional zoom, so that the world fills the frame exactly;
+// The inhabited world: from 60°S, below the southern tip of every country but
+// Antarctica, to the north of Greenland. The map shows it whole, and panning stops there.
+const MAP_BOUNDS = latLngBounds([ -60, -180 ], [ 84, 180 ])
+// Free fractional zoom, so that the map bounds fill the frame exactly;
 // the zoom buttons and the wheel still step by half a level.
 const ZOOM_SNAP = 0
 const ZOOM_DELTA = 0.5
@@ -30,7 +31,7 @@ export default class extends Controller {
       attributionControl: false,
       zoomSnap: ZOOM_SNAP,
       zoomDelta: ZOOM_DELTA,
-      maxBounds: WORLD_BOUNDS,
+      maxBounds: MAP_BOUNDS,
       maxBoundsViscosity: 1
     })
 
@@ -49,11 +50,11 @@ export default class extends Controller {
       }
     }).addTo(this.map)
 
-    this.bounds = countries.getBounds()
-    this.matchWorldAspectRatio()
+    this.bounds = MAP_BOUNDS
+    this.matchMapAspectRatio()
     // Leaflet draws the SVG shapes only once the map has a view.
-    this.showWholeWorld()
-    this.map.on("resize", () => this.showWholeWorld())
+    this.showMapBounds()
+    this.map.on("resize", () => this.showMapBounds())
 
     countries.eachLayer((layer) => {
       layer.getElement().dataset.isoCode = layer.feature.properties.iso_code
@@ -84,8 +85,8 @@ export default class extends Controller {
     })
   }
 
-  // Gives the frame the shape of the projected world, so the world fills it (see the CSS).
-  matchWorldAspectRatio() {
+  // Gives the frame the shape of the projected map bounds, so they fill it (see the CSS).
+  matchMapAspectRatio() {
     const northWest = this.map.project(this.bounds.getNorthWest(), 0)
     const southEast = this.map.project(this.bounds.getSouthEast(), 0)
     const ratio = (southEast.x - northWest.x) / (southEast.y - northWest.y)
@@ -93,8 +94,8 @@ export default class extends Controller {
     this.map.invalidateSize()
   }
 
-  // Fits the world in the frame and forbids zooming out beyond that view.
-  showWholeWorld() {
+  // Fits the map bounds in the frame and forbids zooming out beyond that view.
+  showMapBounds() {
     this.map.setMinZoom(0)
     this.map.fitBounds(this.bounds, { animate: false })
     this.map.setMinZoom(this.map.getZoom())
