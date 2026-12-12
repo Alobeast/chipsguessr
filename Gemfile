@@ -5,7 +5,7 @@ gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
-gem "pg", "~> 1.1"
+gem "pg", "~> 1.7"
 # PostGIS adapter for Active Record: spatial column types [https://github.com/rgeo/activerecord-postgis-adapter]
 gem "activerecord-postgis-adapter", "~> 11.1"
 # Use the Puma web server [https://github.com/puma/puma]
