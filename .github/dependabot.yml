@@ -5,8 +5,18 @@ updates:
   schedule:
     interval: weekly
   open-pull-requests-limit: 10
+  groups:
+    # Minor and patch updates of every gem arrive together in one weekly PR.
+    # A major update matches no group, so it keeps its own PR.
+    bundler-minor-and-patch:
+      patterns: ["*"]
+      update-types: ["minor", "patch"]
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
     interval: weekly
   open-pull-requests-limit: 10
+  groups:
+    github-actions-minor-and-patch:
+      patterns: ["*"]
+      update-types: ["minor", "patch"]
